@@ -3,32 +3,59 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gudang Toserba — Dashboard &amp; Penghitung Barang</title>
+<title>Gudang Toserba — Inventori &amp; Penghitung Barang</title>
 
 <style>
 :root {
-    --bg-body: #0b1120;
-    --bg-card: #111827;
-    --bg-elevated: #1e293b;
-    --bg-input: #0f172a;
+    --bg: #f4f6fb;
+    --surface: #ffffff;
+    --surface-subtle: #f8fafc;
+    --surface-hover: #f1f5f9;
+    --border: #e2e8f0;
+    --border-strong: #cbd5e1;
+    --text: #0f172a;
+    --text-secondary: #475569;
+    --text-muted: #64748b;
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --primary-soft: rgba(37, 99, 235, 0.1);
+    --success: #16a34a;
+    --success-soft: rgba(22, 163, 74, 0.12);
+    --danger: #dc2626;
+    --danger-soft: rgba(220, 38, 38, 0.1);
+    --amber: #d97706;
+    --amber-soft: rgba(217, 119, 6, 0.12);
+    --purple: #7c3aed;
+    --purple-soft: rgba(124, 58, 237, 0.12);
+    --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+    --shadow-md: 0 8px 24px -6px rgba(15, 23, 42, 0.08);
+    --radius: 14px;
+    --radius-sm: 10px;
+}
+
+html.dark {
+    --bg: #090d16;
+    --surface: #111827;
+    --surface-subtle: #0f172a;
+    --surface-hover: #1e293b;
     --border: #1f2937;
-    --border-light: #334155;
-    --text-main: #f8fafc;
+    --border-strong: #334155;
+    --text: #f8fafc;
+    --text-secondary: #cbd5e1;
     --text-muted: #94a3b8;
     --primary: #3b82f6;
     --primary-hover: #2563eb;
-    --green: #22c55e;
-    --green-soft: rgba(34, 197, 94, 0.14);
+    --primary-soft: rgba(59, 130, 246, 0.15);
+    --success: #22c55e;
+    --success-soft: rgba(34, 197, 94, 0.15);
+    --danger: #ef4444;
+    --danger-soft: rgba(239, 68, 68, 0.15);
     --amber: #f59e0b;
-    --amber-soft: rgba(245, 158, 11, 0.14);
-    --red: #ef4444;
-    --red-soft: rgba(239, 68, 68, 0.14);
-    --blue-soft: rgba(59, 130, 246, 0.14);
+    --amber-soft: rgba(245, 158, 11, 0.15);
     --purple: #a855f7;
-    --purple-soft: rgba(168, 85, 247, 0.14);
-    --cyan: #06b6d4;
-    --slate: #64748b;
-    --radius: 14px;
+    --purple-soft: rgba(168, 85, 247, 0.15);
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+    --shadow-md: 0 10px 28px -6px rgba(0, 0, 0, 0.45);
 }
 
 * {
@@ -38,31 +65,49 @@
 body {
     margin: 0;
     padding: 0;
-    background: var(--bg-body);
-    color: var(--text-main);
-    font-family: 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    font-size: 14px;
     line-height: 1.5;
     -webkit-font-smoothing: antialiased;
+    transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.tabular-nums {
+.tabular {
     font-variant-numeric: tabular-nums;
 }
 
-/* Top App Bar */
+svg.icon {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+svg.icon-lg {
+    width: 18px;
+    height: 18px;
+}
+
+/* Header */
 .topbar {
     position: sticky;
     top: 0;
     z-index: 40;
-    background: rgba(17, 24, 39, 0.92);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--border-light);
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
 }
 
 .topbar-inner {
-    max-width: 1180px;
+    max-width: 1200px;
     margin: 0 auto;
-    padding: 12px 16px;
+    padding: 12px 20px;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -77,35 +122,44 @@ body {
     min-width: 0;
 }
 
-.brand-icon {
-    width: 38px;
-    height: 38px;
-    border-radius: 10px;
-    background: linear-gradient(135deg, #3b82f6, #16a34a);
+.brand-mark {
+    width: 40px;
+    height: 40px;
+    border-radius: 11px;
+    background: linear-gradient(135deg, var(--primary), #4f46e5);
     color: #fff;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 14px;
-    font-weight: 800;
-    letter-spacing: 0.5px;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
     flex-shrink: 0;
 }
 
-.brand-title-row {
+.brand-meta {
+    min-width: 0;
+}
+
+.brand-row {
     display: flex;
     align-items: center;
     gap: 8px;
     flex-wrap: wrap;
 }
 
-.brand h1 {
+.brand-row h1 {
     margin: 0;
     font-size: 16px;
     font-weight: 700;
+    letter-spacing: -0.2px;
 }
 
-.storage-badge {
+.brand-sub {
+    margin: 1px 0 0;
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.status-pill {
     display: inline-flex;
     align-items: center;
     gap: 6px;
@@ -113,206 +167,284 @@ body {
     border-radius: 999px;
     font-size: 12px;
     font-weight: 600;
-    background: var(--bg-elevated);
-    border: 1px solid var(--border-light);
-    color: var(--text-muted);
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
 }
 
-.storage-dot {
+.status-dot {
     width: 7px;
     height: 7px;
     border-radius: 50%;
-    background: var(--green);
+    background: var(--success);
 }
 
-.brand p {
-    margin: 2px 0 0;
-    font-size: 12px;
-    color: var(--text-muted);
+.header-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
 }
 
-.nav-tabs {
+.segmented {
     display: inline-flex;
-    gap: 4px;
     padding: 4px;
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
     border-radius: 11px;
-    background: var(--bg-input);
-    border: 1px solid var(--border-light);
+    gap: 4px;
 }
 
-.nav-tab {
+.seg-btn {
     border: none;
     background: transparent;
     color: var(--text-muted);
-    padding: 8px 14px;
+    padding: 7px 14px;
     border-radius: 8px;
     font-size: 13px;
     font-weight: 600;
     cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
     transition: all 0.15s ease;
     white-space: nowrap;
 }
 
-.nav-tab:hover {
-    color: var(--text-main);
+.seg-btn:hover {
+    color: var(--text);
 }
 
-.nav-tab.active {
-    background: var(--primary);
-    color: #fff;
+.seg-btn.active {
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: var(--shadow-sm);
 }
 
-/* Main Layout */
+.icon-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface-subtle);
+    color: var(--text-secondary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.icon-btn:hover {
+    background: var(--surface-hover);
+    color: var(--text);
+}
+
+/* Main */
 .main-wrap {
-    max-width: 1180px;
+    max-width: 1200px;
     margin: 0 auto;
-    padding: 20px 16px 48px;
+    padding: 24px 20px 56px;
 }
 
 .view-section[hidden] {
     display: none !important;
 }
 
-/* Inputs & Buttons */
+/* Buttons & Inputs */
 button {
     font-family: inherit;
-    border: none;
     cursor: pointer;
-    transition: transform 0.1s ease, opacity 0.15s ease, background-color 0.15s ease;
-}
-
-button:active {
-    transform: scale(0.97);
 }
 
 input, select {
     font-family: inherit;
     width: 100%;
     padding: 10px 12px;
-    border-radius: 9px;
-    border: 1px solid var(--border-light);
-    background: var(--bg-input);
-    color: var(--text-main);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--surface-subtle);
+    color: var(--text);
     font-size: 13px;
     outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 input:focus, select:focus {
     border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--primary-soft);
 }
 
 input[readonly] {
-    opacity: 0.72;
+    opacity: 0.7;
     cursor: not-allowed;
 }
 
 .btn {
-    padding: 9px 13px;
-    border-radius: 9px;
-    font-size: 12px;
+    border: 1px solid transparent;
+    padding: 9px 14px;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
     font-weight: 600;
-    color: #fff;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 6px;
+    gap: 7px;
     white-space: nowrap;
+    transition: all 0.15s ease;
 }
 
-.btn-primary { background: var(--primary); }
-.btn-primary:hover { background: var(--primary-hover); }
-.btn-success { background: #16a34a; }
-.btn-danger { background: #dc2626; }
-.btn-secondary {
-    background: var(--bg-elevated);
-    color: var(--text-main);
-    border: 1px solid var(--border-light);
+.btn:active {
+    transform: scale(0.98);
 }
-.btn-outline {
-    background: transparent;
-    color: var(--text-main);
-    border: 1px solid var(--border-light);
+
+.btn-primary {
+    background: var(--primary);
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);
 }
-.btn-outline:hover { background: var(--bg-elevated); }
+
+.btn-primary:hover {
+    background: var(--primary-hover);
+}
+
+.btn-ghost {
+    background: var(--surface);
+    color: var(--text-secondary);
+    border-color: var(--border);
+}
+
+.btn-ghost:hover {
+    background: var(--surface-hover);
+    color: var(--text);
+}
+
+.btn-danger-soft {
+    background: var(--danger-soft);
+    color: var(--danger);
+}
+
+.btn-danger-soft:hover {
+    background: var(--danger);
+    color: #fff;
+}
 
 .btn-sm {
     padding: 6px 10px;
     font-size: 12px;
-    border-radius: 7px;
+    border-radius: 8px;
 }
 
-/* Dashboard Header */
-.dash-header {
+/* Page Header */
+.page-head {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 18px;
+    align-items: flex-end;
+    gap: 14px;
+    margin-bottom: 20px;
 }
 
-.dash-header h2 {
+.page-head h2 {
     margin: 0;
-    font-size: 20px;
+    font-size: 22px;
     font-weight: 700;
+    letter-spacing: -0.3px;
 }
 
-.dash-header p {
-    margin: 2px 0 0;
-    font-size: 12px;
+.page-head p {
+    margin: 3px 0 0;
+    font-size: 13px;
     color: var(--text-muted);
 }
 
-.dash-actions {
+.action-bar {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     gap: 8px;
+}
+
+.toolbar-group {
+    display: inline-flex;
+    flex-wrap: wrap;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 3px;
+    gap: 3px;
+    box-shadow: var(--shadow-sm);
+}
+
+.toolbar-group .btn {
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    padding: 7px 11px;
+    font-size: 12px;
+    border-radius: 7px;
+}
+
+.toolbar-group .btn:hover {
+    background: var(--surface-hover);
+    color: var(--text);
+}
+
+.toolbar-group .btn.btn-danger-link:hover {
+    background: var(--danger-soft);
+    color: var(--danger);
 }
 
 /* KPI Grid */
 .kpi-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 12px;
+    gap: 14px;
     margin-bottom: 18px;
 }
 
 .kpi-card {
-    background: var(--bg-card);
-    border: 1px solid var(--border-light);
+    background: var(--surface);
+    border: 1px solid var(--border);
     border-radius: var(--radius);
-    padding: 16px;
+    padding: 18px;
+    box-shadow: var(--shadow-sm);
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 10px;
     min-width: 0;
 }
 
-.kpi-top {
+.kpi-head {
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 8px;
-    font-size: 12px;
-    color: var(--text-muted);
-    font-weight: 600;
 }
 
-.kpi-dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
+.kpi-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.kpi-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     flex-shrink: 0;
 }
 
-.kpi-value {
-    font-size: 26px;
+.kpi-val {
+    font-size: 28px;
     font-weight: 800;
-    letter-spacing: -0.5px;
-    line-height: 1.15;
+    letter-spacing: -0.6px;
+    line-height: 1.1;
 }
 
-.kpi-sub {
+.kpi-foot {
     font-size: 12px;
     color: var(--text-muted);
     white-space: nowrap;
@@ -320,39 +452,43 @@ input[readonly] {
     text-overflow: ellipsis;
 }
 
-/* Cards & Grids */
+/* Cards */
 .card {
-    background: var(--bg-card);
-    border: 1px solid var(--border-light);
+    background: var(--surface);
+    border: 1px solid var(--border);
     border-radius: var(--radius);
-    padding: 18px;
+    padding: 20px;
+    box-shadow: var(--shadow-sm);
     min-width: 0;
 }
 
-.card-title {
-    margin: 0 0 14px;
-    font-size: 14px;
-    font-weight: 700;
+.card-head {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
+    gap: 10px;
+    margin-bottom: 16px;
 }
 
-.card-title span.muted {
+.card-head h3 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.card-sub {
     font-size: 12px;
-    font-weight: 500;
     color: var(--text-muted);
 }
 
-.analytics-grid {
+.grid-analytics {
     display: grid;
     grid-template-columns: 1.35fr 1fr;
     gap: 16px;
     margin-bottom: 18px;
 }
 
-.insights-grid {
+.grid-insights {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 16px;
@@ -360,59 +496,55 @@ input[readonly] {
 }
 
 /* Category Bars */
-.cat-bars {
+.cat-list {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 14px;
 }
 
-.cat-row-head {
+.cat-row-top {
     display: flex;
     justify-content: space-between;
     gap: 8px;
-    font-size: 12px;
-    margin-bottom: 5px;
+    font-size: 13px;
+    margin-bottom: 6px;
 }
 
-.cat-name {
+.cat-title {
     font-weight: 600;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
 }
 
-.cat-meta {
+.cat-stats {
+    font-size: 12px;
     color: var(--text-muted);
-    white-space: nowrap;
-    flex-shrink: 0;
 }
 
-.progress-track {
+.bar-track {
     width: 100%;
-    height: 10px;
-    background: var(--bg-input);
+    height: 8px;
     border-radius: 999px;
+    background: var(--surface-hover);
     overflow: hidden;
 }
 
-.progress-fill {
+.bar-fill {
     height: 100%;
     border-radius: 999px;
-    transition: width 0.3s ease;
+    transition: width 0.35s ease;
 }
 
 /* Donut */
-.donut-layout {
+.donut-wrap-row {
     display: flex;
     align-items: center;
-    gap: 20px;
+    gap: 24px;
     flex-wrap: wrap;
 }
 
-.donut-wrap {
+.donut-box {
     position: relative;
-    width: 136px;
-    height: 136px;
+    width: 140px;
+    height: 140px;
     flex-shrink: 0;
 }
 
@@ -427,42 +559,50 @@ input[readonly] {
 }
 
 .donut-center strong {
-    font-size: 22px;
+    font-size: 24px;
+    font-weight: 800;
     line-height: 1.1;
 }
 
-.donut-center small {
+.donut-center span {
     font-size: 12px;
     color: var(--text-muted);
 }
 
-.donut-legend {
+.legend-col {
     flex: 1;
     min-width: 160px;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 10px;
 }
 
-.legend-item {
+.legend-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    font-size: 12px;
+    font-size: 13px;
 }
 
-.legend-label {
+.legend-left {
     display: flex;
     align-items: center;
     gap: 8px;
     min-width: 0;
 }
 
-.legend-label span:last-child {
+.legend-left span:last-child {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+}
+
+.dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    flex-shrink: 0;
 }
 
 /* Mini Lists */
@@ -472,35 +612,36 @@ input[readonly] {
     gap: 8px;
 }
 
-.mini-item {
+.mini-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
-    background: var(--bg-input);
-    border: 1px solid var(--border-light);
-    padding: 10px 12px;
-    border-radius: 10px;
-    font-size: 12px;
+    gap: 12px;
+    padding: 11px 13px;
+    border-radius: 11px;
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
 }
 
-.mini-item-left {
+.mini-info {
     min-width: 0;
 }
 
-.mini-item-left strong {
+.mini-info strong {
     display: block;
+    font-size: 13px;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
 }
 
-.mini-item-left small {
-    color: var(--text-muted);
+.mini-info small {
+    display: block;
     font-size: 12px;
+    color: var(--text-muted);
 }
 
-.pill {
+.badge {
     display: inline-flex;
     align-items: center;
     padding: 3px 9px;
@@ -510,74 +651,70 @@ input[readonly] {
     white-space: nowrap;
 }
 
-.pill-green { background: var(--green-soft); color: #4ade80; }
-.pill-blue { background: var(--blue-soft); color: #60a5fa; }
-.pill-muted { background: var(--bg-elevated); color: var(--text-main); border: 1px solid var(--border-light); }
+.badge-primary { background: var(--primary-soft); color: var(--primary); }
+.badge-success { background: var(--success-soft); color: var(--success); }
+.badge-neutral { background: var(--surface-hover); color: var(--text-secondary); border: 1px solid var(--border); }
 
-/* Toolbar & Table */
-.table-header-row {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 12px;
-}
-
-.table-header-row h3 {
-    margin: 0;
-    font-size: 14px;
-}
-
-.table-header-row p {
-    margin: 2px 0 0;
-    font-size: 12px;
-    color: var(--text-muted);
-}
-
-.mobile-filter-btn {
-    display: none;
-}
-
-.toolbar {
+/* Table & Filter */
+.filter-bar {
     display: grid;
     grid-template-columns: 1.5fr 1fr;
     gap: 10px;
     margin-bottom: 14px;
 }
 
-.secondary-filters {
+.search-wrap {
+    position: relative;
+}
+
+.search-wrap svg {
+    position: absolute;
+    left: 11px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    pointer-events: none;
+}
+
+.search-wrap input {
+    padding-left: 34px;
+}
+
+.filter-selects {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 10px;
 }
 
-.table-wrap {
+.mobile-filter-toggle {
+    display: none;
+}
+
+.table-scroll {
     overflow-x: auto;
-    border-radius: 10px;
-    border: 1px solid var(--border-light);
+    border: 1px solid var(--border);
+    border-radius: 11px;
 }
 
 table {
     width: 100%;
     border-collapse: collapse;
-    min-width: 660px;
-    font-size: 12px;
+    min-width: 680px;
+    font-size: 13px;
 }
 
 th {
     text-align: left;
-    padding: 11px 12px;
-    background: var(--bg-input);
+    padding: 11px 14px;
+    background: var(--surface-subtle);
     color: var(--text-muted);
+    font-size: 12px;
     font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.4px;
-    border-bottom: 1px solid var(--border-light);
+    border-bottom: 1px solid var(--border);
 }
 
 td {
-    padding: 11px 12px;
+    padding: 12px 14px;
     border-bottom: 1px solid var(--border);
     vertical-align: middle;
 }
@@ -586,48 +723,52 @@ tr:last-child td {
     border-bottom: none;
 }
 
-tr:hover td {
-    background: rgba(30, 41, 59, 0.55);
+tbody tr:hover td {
+    background: var(--surface-subtle);
 }
 
-.stock-controls {
+.stepper {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 2px;
+    gap: 4px;
 }
 
-.stock-val {
-    min-width: 74px;
+.step-btn {
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+    border: none;
+    background: var(--surface);
+    color: var(--text);
+    font-weight: 700;
+    font-size: 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow-sm);
+}
+
+.step-btn:hover {
+    background: var(--primary);
+    color: #fff;
+}
+
+.step-val {
+    min-width: 72px;
     text-align: center;
     font-weight: 700;
     font-size: 13px;
 }
 
-.qty-btn {
-    width: 26px;
-    height: 26px;
-    border-radius: 6px;
-    background: var(--bg-elevated);
-    color: var(--text-main);
-    border: 1px solid var(--border-light);
-    font-weight: 700;
-    font-size: 13px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.qty-btn:hover {
-    background: var(--primary);
-    border-color: var(--primary);
-}
-
-.row-actions {
+.row-acts {
     display: inline-flex;
     gap: 6px;
 }
 
-/* Mobile Inventory Cards */
 .mobile-cards {
     display: none;
     flex-direction: column;
@@ -635,59 +776,53 @@ tr:hover td {
 }
 
 .m-card {
-    background: var(--bg-input);
-    border: 1px solid var(--border-light);
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
     border-radius: 12px;
-    padding: 12px;
+    padding: 14px;
     display: flex;
     flex-direction: column;
     gap: 10px;
 }
 
-.m-card-top {
+.m-top {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
     gap: 10px;
 }
 
-.m-card-meta {
-    font-size: 12px;
-    color: var(--text-muted);
-    margin-top: 2px;
-}
-
-.m-card-foot {
+.m-foot {
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 8px;
-    padding-top: 8px;
+    padding-top: 10px;
     border-top: 1px solid var(--border);
 }
 
-.empty-state {
+.empty-box {
     text-align: center;
-    padding: 28px 14px;
+    padding: 32px 16px;
     color: var(--text-muted);
-    font-size: 12px;
+    font-size: 13px;
 }
 
 /* Counter View */
-.counter-layout {
+.counter-grid {
     display: grid;
     grid-template-columns: 420px 1fr;
     gap: 18px;
     align-items: start;
 }
 
-.form-stack {
+.form-col {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 14px;
 }
 
-.form-grid {
+.field-row-2 {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 10px;
@@ -697,43 +832,53 @@ tr:hover td {
     display: block;
     font-size: 12px;
     font-weight: 600;
-    color: var(--text-muted);
-    margin-bottom: 4px;
+    color: var(--text-secondary);
+    margin-bottom: 5px;
 }
 
-.counter-box {
-    background: var(--bg-input);
-    border: 1px solid var(--border-light);
-    border-radius: 12px;
-    padding: 18px 14px;
+.counter-display {
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px 16px;
     text-align: center;
 }
 
-.counter-num {
+.counter-number {
     font-size: 56px;
-    font-weight: 900;
+    font-weight: 800;
     line-height: 1.05;
-    margin-bottom: 14px;
+    letter-spacing: -1.5px;
+    margin-bottom: 16px;
 }
 
-.counter-btns {
+.counter-actions {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 8px;
 }
 
-.counter-btns button {
+.c-btn {
+    border: 1px solid transparent;
     padding: 11px 6px;
-    border-radius: 8px;
-    font-size: 13px;
+    border-radius: 10px;
+    font-size: 14px;
     font-weight: 700;
-    color: #fff;
+    transition: all 0.12s ease;
 }
 
-.btn-minus { background: var(--red); }
-.btn-plus { background: #16a34a; }
-.btn-plus5 { background: var(--primary); }
-.btn-reset { background: var(--bg-elevated); border: 1px solid var(--border-light); }
+.c-btn:active {
+    transform: scale(0.96);
+}
+
+.c-minus { background: var(--danger-soft); color: var(--danger); }
+.c-minus:hover { background: var(--danger); color: #fff; }
+.c-plus { background: var(--success-soft); color: var(--success); }
+.c-plus:hover { background: var(--success); color: #fff; }
+.c-plus5 { background: var(--primary); color: #fff; }
+.c-plus5:hover { background: var(--primary-hover); }
+.c-reset { background: var(--surface); color: var(--text-secondary); border-color: var(--border); }
+.c-reset:hover { background: var(--surface-hover); color: var(--text); }
 
 .saved-list {
     display: flex;
@@ -741,46 +886,26 @@ tr:hover td {
     gap: 8px;
 }
 
-.saved-item {
-    background: var(--bg-input);
-    border: 1px solid var(--border-light);
-    border-radius: 10px;
-    padding: 12px;
+.saved-row {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
     cursor: pointer;
-    transition: border-color 0.15s ease;
+    transition: all 0.15s ease;
 }
 
-.saved-item:hover {
+.saved-row:hover {
     border-color: var(--primary);
 }
 
-.saved-item.selected {
-    border-color: var(--green);
-    background: rgba(34, 197, 94, 0.08);
-}
-
-.saved-info {
-    min-width: 0;
-    flex: 1;
-}
-
-.saved-info strong {
-    display: block;
-    font-size: 13px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-
-.saved-info small {
-    display: block;
-    font-size: 12px;
-    color: var(--text-muted);
-    margin-top: 2px;
+.saved-row.selected {
+    border-color: var(--primary);
+    background: var(--primary-soft);
 }
 
 /* Toast */
@@ -789,14 +914,13 @@ tr:hover td {
     bottom: 20px;
     right: 20px;
     z-index: 100;
-    background: var(--bg-elevated);
-    color: var(--text-main);
-    border: 1px solid var(--primary);
+    background: var(--text);
+    color: var(--surface);
     padding: 11px 16px;
-    border-radius: 10px;
-    font-size: 12px;
+    border-radius: 11px;
+    font-size: 13px;
     font-weight: 600;
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+    box-shadow: var(--shadow-md);
     opacity: 0;
     transform: translateY(10px);
     pointer-events: none;
@@ -813,42 +937,51 @@ tr:hover td {
     .kpi-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-    .analytics-grid,
-    .insights-grid,
-    .counter-layout {
+    .grid-analytics,
+    .grid-insights,
+    .counter-grid {
         grid-template-columns: 1fr;
     }
 }
 
 @media (max-width: 640px) {
-    .nav-tabs {
+    .topbar-inner {
+        padding: 12px 14px;
+    }
+    .main-wrap {
+        padding: 16px 14px 48px;
+    }
+    .header-controls {
         width: 100%;
     }
-    .nav-tab {
+    .segmented {
         flex: 1;
-        text-align: center;
     }
-    .mobile-filter-btn {
+    .seg-btn {
+        flex: 1;
+        justify-content: center;
+    }
+    .mobile-filter-toggle {
         display: inline-flex;
     }
-    .toolbar {
+    .filter-bar {
         grid-template-columns: 1fr;
     }
-    .secondary-filters {
+    .filter-selects {
         display: none;
         grid-template-columns: 1fr;
     }
-    .secondary-filters.open {
+    .filter-selects.open {
         display: grid;
     }
-    .table-wrap {
+    .table-scroll {
         display: none;
     }
     .mobile-cards {
         display: flex;
     }
-    .kpi-value {
-        font-size: 22px;
+    .kpi-val {
+        font-size: 24px;
     }
 }
 </style>
@@ -859,22 +992,40 @@ tr:hover td {
 <header class="topbar">
     <div class="topbar-inner">
         <div class="brand">
-            <div class="brand-icon">GT</div>
-            <div>
-                <div class="brand-title-row">
+            <div class="brand-mark" aria-hidden="true">
+                <svg class="icon icon-lg" viewBox="0 0 24 24">
+                    <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"></path>
+                    <path d="m3.3 7 8.7 5 8.7-5"></path>
+                    <path d="M12 22V12"></path>
+                </svg>
+            </div>
+            <div class="brand-meta">
+                <div class="brand-row">
                     <h1>Gudang Toserba</h1>
-                    <span class="storage-badge">
-                        <span class="storage-dot"></span>
-                        Penyimpanan JSON
+                    <span class="status-pill" id="jsonFileStatus">
+                        <span class="status-dot"></span>
+                        <span id="jsonStatusLabel">Penyimpanan JSON</span>
                     </span>
                 </div>
-                <p>Dashboard Monitoring &amp; Penghitung Stok Gudang</p>
+                <p class="brand-sub">Monitoring Data &amp; Penghitung Stok Gudang</p>
             </div>
         </div>
-        <nav class="nav-tabs" aria-label="Menu Utama">
-            <button class="nav-tab active" id="tabDashboard" type="button">Dashboard Gudang</button>
-            <button class="nav-tab" id="tabCounter" type="button">Penghitung Barang</button>
-        </nav>
+
+        <div class="header-controls">
+            <nav class="segmented" aria-label="Navigasi Utama">
+                <button class="seg-btn active" id="tabDashboard" type="button">
+                    <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"></rect><rect x="14" y="3" width="7" height="5" rx="1"></rect><rect x="14" y="12" width="7" height="9" rx="1"></rect><rect x="3" y="16" width="7" height="5" rx="1"></rect></svg>
+                    Dashboard
+                </button>
+                <button class="seg-btn" id="tabCounter" type="button">
+                    <svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg>
+                    Penghitung
+                </button>
+            </nav>
+            <button class="icon-btn" id="btnTheme" type="button" title="Ubah Tema Terang / Gelap" aria-label="Ubah Tema">
+                <svg class="icon" id="themeIcon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
+            </button>
+        </div>
     </div>
 </header>
 
@@ -882,17 +1033,41 @@ tr:hover td {
 
     <!-- ==================== DASHBOARD VIEW ==================== -->
     <section id="viewDashboard" class="view-section">
-        <div class="dash-header">
+        <div class="page-head">
             <div>
-                <h2>Ringkasan Data Gudang</h2>
-                <p id="dashLastUpdated">Gudang masih kosong — klik '+ Hitung / Tambah Barang' atau 'Import JSON'</p>
+                <h2>Data Barang Gudang</h2>
+                <p id="dashLastUpdated">Gudang masih kosong — tambahkan barang atau muat file JSON</p>
             </div>
-            <div class="dash-actions">
-                <button class="btn btn-primary" id="btnTambahDariDash" type="button">➕ Hitung / Tambah Barang</button>
-                <button class="btn btn-secondary" id="btnExportJson" type="button">📤 Export JSON</button>
-                <button class="btn btn-outline" id="btnImportJson" type="button">📂 Import JSON</button>
-                <button class="btn btn-success" id="btnExportCsv" type="button">📥 Export CSV</button>
-                <button class="btn btn-danger" id="btnClearAll" type="button">🗑️ Hapus Semua</button>
+
+            <div class="action-bar">
+                <button class="btn btn-primary" id="btnTambahDariDash" type="button">
+                    <svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg>
+                    Tambah Barang
+                </button>
+
+                <div class="toolbar-group" role="group" aria-label="Kelola File JSON dan Data">
+                    <button class="btn" id="btnLinkJson" type="button" title="Hubungkan langsung ke file data-barang.json di komputer">
+                        <svg class="icon" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"></path><path d="M14 2v6h6"></path><path d="M10 13h4"></path><path d="M12 11v4"></path></svg>
+                        Hubungkan File JSON
+                    </button>
+                    <button class="btn" id="btnExportJson" type="button">
+                        <svg class="icon" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                        Export JSON
+                    </button>
+                    <button class="btn" id="btnImportJson" type="button">
+                        <svg class="icon" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                        Import JSON
+                    </button>
+                    <button class="btn" id="btnExportCsv" type="button">
+                        <svg class="icon" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"></path><path d="M14 2v6h6"></path><path d="M8 13h8"></path><path d="M8 17h8"></path></svg>
+                        CSV
+                    </button>
+                    <button class="btn btn-danger-link" id="btnClearAll" type="button">
+                        <svg class="icon" viewBox="0 0 24 24"><path d="M3 6h18"></path><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path></svg>
+                        Hapus Semua
+                    </button>
+                </div>
+
                 <input type="file" id="importJsonFile" accept=".json,application/json" hidden>
             </div>
         </div>
@@ -900,102 +1075,116 @@ tr:hover td {
         <!-- KPI Summary -->
         <div class="kpi-grid">
             <div class="kpi-card">
-                <div class="kpi-top">
-                    <span>Total Jenis Barang</span>
-                    <span class="kpi-dot" style="background:var(--primary)"></span>
+                <div class="kpi-head">
+                    <span class="kpi-label">Total Jenis Barang</span>
+                    <span class="kpi-icon" style="background:var(--primary-soft);color:var(--primary);">
+                        <svg class="icon" viewBox="0 0 24 24"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"></path></svg>
+                    </span>
                 </div>
-                <div class="kpi-value tabular-nums" id="kpiSku">0</div>
-                <div class="kpi-sub">Barang terdaftar di gudang</div>
+                <div class="kpi-val tabular" id="kpiSku">0</div>
+                <div class="kpi-foot">Item terdaftar di gudang</div>
             </div>
+
             <div class="kpi-card">
-                <div class="kpi-top">
-                    <span>Total Jumlah Stok</span>
-                    <span class="kpi-dot" style="background:var(--green)"></span>
+                <div class="kpi-head">
+                    <span class="kpi-label">Total Jumlah Stok</span>
+                    <span class="kpi-icon" style="background:var(--success-soft);color:var(--success);">
+                        <svg class="icon" viewBox="0 0 24 24"><path d="M12 2v20"></path><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                    </span>
                 </div>
-                <div class="kpi-value tabular-nums" id="kpiTotalStok">0</div>
-                <div class="kpi-sub" id="kpiAvgStok">Belum ada stok</div>
+                <div class="kpi-val tabular" id="kpiTotalStok">0</div>
+                <div class="kpi-foot" id="kpiAvgStok">Belum ada stok</div>
             </div>
+
             <div class="kpi-card">
-                <div class="kpi-top">
-                    <span>Kategori Aktif</span>
-                    <span class="kpi-dot" style="background:var(--amber)"></span>
+                <div class="kpi-head">
+                    <span class="kpi-label">Kategori Aktif</span>
+                    <span class="kpi-icon" style="background:var(--amber-soft);color:var(--amber);">
+                        <svg class="icon" viewBox="0 0 24 24"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg>
+                    </span>
                 </div>
-                <div class="kpi-value tabular-nums" id="kpiKategori">0</div>
-                <div class="kpi-sub" id="kpiTopKategori">Terbanyak: -</div>
+                <div class="kpi-val tabular" id="kpiKategori">0</div>
+                <div class="kpi-foot" id="kpiTopKategori">Terbanyak: -</div>
             </div>
+
             <div class="kpi-card">
-                <div class="kpi-top">
-                    <span>Lokasi Rak Terisi</span>
-                    <span class="kpi-dot" style="background:var(--purple)"></span>
+                <div class="kpi-head">
+                    <span class="kpi-label">Lokasi Rak Terisi</span>
+                    <span class="kpi-icon" style="background:var(--purple-soft);color:var(--purple);">
+                        <svg class="icon" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                    </span>
                 </div>
-                <div class="kpi-value tabular-nums" id="kpiRak">0</div>
-                <div class="kpi-sub">Titik penyimpanan aktif</div>
+                <div class="kpi-val tabular" id="kpiRak">0</div>
+                <div class="kpi-foot">Titik penyimpanan aktif</div>
             </div>
         </div>
 
         <!-- Charts Row -->
-        <div class="analytics-grid">
+        <div class="grid-analytics">
             <div class="card">
-                <h3 class="card-title">
-                    <span>Distribusi Stok per Kategori</span>
-                    <span class="muted">Berdasarkan jumlah stok</span>
-                </h3>
-                <div id="categoryChart" class="cat-bars"></div>
+                <div class="card-head">
+                    <h3>Distribusi Stok per Kategori</h3>
+                    <span class="card-sub">Berdasarkan jumlah unit</span>
+                </div>
+                <div id="categoryChart" class="cat-list"></div>
             </div>
 
             <div class="card">
-                <h3 class="card-title">
-                    <span>Proporsi Jenis Barang</span>
-                    <span class="muted">Per kategori</span>
-                </h3>
-                <div class="donut-layout">
-                    <div class="donut-wrap">
-                        <svg viewBox="0 0 120 120" width="136" height="136" aria-label="Grafik Proporsi Kategori">
-                            <circle cx="60" cy="60" r="46" fill="none" stroke="#1e293b" stroke-width="14"></circle>
+                <div class="card-head">
+                    <h3>Proporsi Jenis Barang</h3>
+                    <span class="card-sub">Per kategori</span>
+                </div>
+                <div class="donut-wrap-row">
+                    <div class="donut-box">
+                        <svg viewBox="0 0 120 120" width="140" height="140" aria-label="Grafik Proporsi Kategori">
+                            <circle cx="60" cy="60" r="46" fill="none" stroke="var(--surface-hover)" stroke-width="14"></circle>
                             <g id="donutArcs"></g>
                         </svg>
                         <div class="donut-center">
-                            <strong class="tabular-nums" id="donutTotal">0</strong>
-                            <small>Jenis</small>
+                            <strong class="tabular" id="donutTotal">0</strong>
+                            <span>Jenis</span>
                         </div>
                     </div>
-                    <div id="donutLegend" class="donut-legend"></div>
+                    <div id="donutLegend" class="legend-col"></div>
                 </div>
             </div>
         </div>
 
         <!-- Insights Row -->
-        <div class="insights-grid">
+        <div class="grid-insights">
             <div class="card">
-                <h3 class="card-title">
-                    <span>Barang Stok Terbanyak</span>
-                    <span class="muted">Top 5 gudang</span>
-                </h3>
+                <div class="card-head">
+                    <h3>Barang Stok Terbanyak</h3>
+                    <span class="card-sub">Top 5 gudang</span>
+                </div>
                 <div id="topStockList" class="mini-list"></div>
             </div>
 
             <div class="card">
-                <h3 class="card-title">
-                    <span>Aktivitas Gudang Terakhir</span>
-                    <button class="btn btn-secondary btn-sm" id="btnClearActivity" type="button">Bersihkan</button>
-                </h3>
+                <div class="card-head">
+                    <h3>Aktivitas Gudang Terakhir</h3>
+                    <button class="btn btn-ghost btn-sm" id="btnClearActivity" type="button">Bersihkan</button>
+                </div>
                 <div id="activityList" class="mini-list"></div>
             </div>
         </div>
 
         <!-- Inventory Table & Mobile Cards -->
         <div class="card">
-            <div class="table-header-row">
+            <div class="card-head">
                 <div>
-                    <h3>Data Barang Gudang</h3>
-                    <p id="tableCountInfo">Menampilkan 0 dari 0 barang</p>
+                    <h3>Daftar Barang Gudang</h3>
+                    <div class="card-sub" id="tableCountInfo">Menampilkan 0 dari 0 barang</div>
                 </div>
-                <button class="btn btn-secondary btn-sm mobile-filter-btn" id="btnToggleMobileFilter" type="button">Filter &amp; Urutkan</button>
+                <button class="btn btn-ghost btn-sm mobile-filter-toggle" id="btnToggleMobileFilter" type="button">Filter &amp; Urutkan</button>
             </div>
 
-            <div class="toolbar">
-                <input type="search" id="filterSearch" placeholder="Cari nama barang, kategori, atau lokasi rak...">
-                <div class="secondary-filters" id="secondaryFilters">
+            <div class="filter-bar">
+                <div class="search-wrap">
+                    <svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+                    <input type="search" id="filterSearch" placeholder="Cari nama barang, kategori, atau lokasi rak...">
+                </div>
+                <div class="filter-selects" id="secondaryFilters">
                     <select id="filterKategori">
                         <option value="ALL">Semua Kategori</option>
                     </select>
@@ -1008,7 +1197,7 @@ tr:hover td {
                 </div>
             </div>
 
-            <div class="table-wrap">
+            <div class="table-scroll">
                 <table>
                     <thead>
                         <tr>
@@ -1030,11 +1219,11 @@ tr:hover td {
 
     <!-- ==================== COUNTER VIEW ==================== -->
     <section id="viewCounter" class="view-section" hidden>
-        <div class="counter-layout">
-            <div class="card form-stack">
-                <div class="card-title" style="margin-bottom:2px;">
-                    <span>Penghitung Barang</span>
-                    <span class="pill pill-muted" id="status">Barang Baru</span>
+        <div class="counter-grid">
+            <div class="card form-col">
+                <div class="card-head" style="margin-bottom:4px;">
+                    <h3>Penghitung Barang</h3>
+                    <span class="badge badge-neutral" id="status">Barang Baru</span>
                 </div>
 
                 <div>
@@ -1042,7 +1231,7 @@ tr:hover td {
                     <input type="text" id="namaBarang" placeholder="Contoh: Beras Ramos 25kg...">
                 </div>
 
-                <div class="form-grid">
+                <div class="field-row-2">
                     <div>
                         <label class="field-label" for="kategoriBarang">Kategori Toserba</label>
                         <select id="kategoriBarang"></select>
@@ -1069,29 +1258,27 @@ tr:hover td {
                     <input type="text" id="lokasiRak" placeholder="Contoh: Rak A1">
                 </div>
 
-                <div class="counter-box">
-                    <div class="counter-num tabular-nums" id="angka">0</div>
-                    <div class="counter-btns">
-                        <button class="btn-minus" id="kurang" type="button">-1</button>
-                        <button class="btn-plus" id="tambah" type="button">+1</button>
-                        <button class="btn-plus5" id="tambah5" type="button">+5</button>
-                        <button class="btn-reset" id="reset" type="button">Reset</button>
+                <div class="counter-display">
+                    <div class="counter-number tabular" id="angka">0</div>
+                    <div class="counter-actions">
+                        <button class="c-btn c-minus" id="kurang" type="button">-1</button>
+                        <button class="c-btn c-plus" id="tambah" type="button">+1</button>
+                        <button class="c-btn c-plus5" id="tambah5" type="button">+5</button>
+                        <button class="c-btn c-reset" id="reset" type="button">Reset</button>
                     </div>
                 </div>
 
-                <button class="btn btn-primary" style="padding:12px;font-size:13px;" id="simpan" type="button">💾 Simpan Barang</button>
-                <button class="btn btn-secondary" style="padding:10px;font-size:12px;" id="batal" type="button" hidden>Batalkan Pilihan</button>
+                <button class="btn btn-primary" style="padding:12px;" id="simpan" type="button">Simpan Barang</button>
+                <button class="btn btn-ghost" id="batal" type="button" hidden>Batalkan Pilihan</button>
             </div>
 
             <div class="card">
-                <div class="card-title">
+                <div class="card-head">
                     <div>
-                        <span>Barang Tersimpan</span>
-                        <div style="font-size:12px;font-weight:400;color:var(--text-muted);margin-top:2px;">
-                            Klik barang untuk melanjutkan penghitungan atau edit detailnya.
-                        </div>
+                        <h3>Barang Tersimpan</h3>
+                        <div class="card-sub">Klik barang untuk melanjutkan penghitungan atau edit detailnya.</div>
                     </div>
-                    <span class="pill pill-green tabular-nums" id="total">0 unit</span>
+                    <span class="badge badge-success tabular" id="total">0 unit</span>
                 </div>
                 <div id="daftar" class="saved-list"></div>
             </div>
@@ -1106,6 +1293,7 @@ tr:hover td {
 const STORAGE_KEY = "barangMasuk";
 const LOG_KEY = "riwayatGudang";
 const CLEAN_INIT_KEY = "gudangCleanInitV2";
+const THEME_KEY = "gudangTheme";
 
 // Bersihkan sisa data uji awal satu kali agar memulai dari kondisi kosong
 if (!localStorage.getItem(CLEAN_INIT_KEY)) {
@@ -1124,11 +1312,11 @@ const KATEGORI_LIST = [
 ];
 
 const KATEGORI_COLORS = {
-    "Sembako": "#22c55e",
-    "Makanan & Minuman": "#3b82f6",
-    "Kebutuhan Rumah Tangga": "#f59e0b",
-    "Perawatan Diri": "#a855f7",
-    "Alat Tulis & Lainnya": "#06b6d4",
+    "Sembako": "#16a34a",
+    "Makanan & Minuman": "#2563eb",
+    "Kebutuhan Rumah Tangga": "#d97706",
+    "Perawatan Diri": "#7c3aed",
+    "Alat Tulis & Lainnya": "#0891b2",
     "Lainnya": "#64748b"
 };
 
@@ -1161,6 +1349,26 @@ let riwayat = safeParse(LOG_KEY, []);
 let jumlah = 0;
 let barangDipilih = null;
 let toastTimer = null;
+let linkedFileHandle = null;
+
+// Theme Setup
+const btnTheme = document.getElementById("btnTheme");
+function applyTheme(theme) {
+    const isDark = theme === "dark";
+    document.documentElement.classList.toggle("dark", isDark);
+    const icon = document.getElementById("themeIcon");
+    if (isDark) {
+        icon.innerHTML = '<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path>';
+    } else {
+        icon.innerHTML = '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>';
+    }
+}
+applyTheme(localStorage.getItem(THEME_KEY) || "light");
+btnTheme.onclick = () => {
+    const next = document.documentElement.classList.contains("dark") ? "light" : "dark";
+    localStorage.setItem(THEME_KEY, next);
+    applyTheme(next);
+};
 
 // DOM Elements
 const tabDashboard = document.getElementById("tabDashboard");
@@ -1219,8 +1427,33 @@ function formatWaktu(ts) {
     }
 }
 
+function buildJsonPayload() {
+    return JSON.stringify({
+        app: "gudang-toserba",
+        version: 1,
+        exportedAt: new Date().toISOString(),
+        barang: barang,
+        riwayat: riwayat
+    }, null, 2);
+}
+
+async function syncToLinkedJsonFile() {
+    if (!linkedFileHandle) return;
+    try {
+        const writable = await linkedFileHandle.createWritable();
+        await writable.write(buildJsonPayload());
+        await writable.close();
+    } catch (err) {
+        linkedFileHandle = null;
+        document.getElementById("jsonStatusLabel").textContent = "Penyimpanan JSON";
+        showToast("Koneksi ke file JSON terputus; data tetap tersimpan di browser.");
+    }
+}
+
 function simpanData() {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(barang));
+    localStorage.setItem(LOG_KEY, JSON.stringify(riwayat));
+    syncToLinkedJsonFile();
 }
 
 function catatRiwayat(aksi, detail) {
@@ -1302,7 +1535,7 @@ function pilihBarang(id) {
     satuanInput.value = item.satuan;
     rakInput.value = item.rak === "-" ? "" : item.rak;
 
-    simpan.textContent = "💾 Simpan Perubahan";
+    simpan.textContent = "Simpan Perubahan";
     statusEl.textContent = "Edit: " + item.nama;
     batal.hidden = false;
 
@@ -1318,7 +1551,7 @@ function modeBaru() {
     namaInput.readOnly = false;
     rakInput.value = "";
 
-    simpan.textContent = "💾 Simpan Barang";
+    simpan.textContent = "Simpan Barang";
     statusEl.textContent = "Barang Baru";
     batal.hidden = true;
 
@@ -1335,13 +1568,13 @@ simpan.onclick = () => {
     const rak = rakInput.value.trim() || "-";
 
     if (!nama) {
-        showToast("⚠️ Masukkan nama barang terlebih dahulu!");
+        showToast("Masukkan nama barang terlebih dahulu.");
         namaInput.focus();
         return;
     }
 
     if (barangDipilih === null && jumlah <= 0) {
-        showToast("⚠️ Jumlah barang baru harus lebih dari 0!");
+        showToast("Jumlah barang baru harus lebih dari 0.");
         return;
     }
 
@@ -1360,7 +1593,7 @@ simpan.onclick = () => {
         };
 
         catatRiwayat("Update Stok", `${barang[index].nama}: ${prevQty} → ${jumlah} ${satuan}`);
-        showToast(`✅ ${barang[index].nama} diperbarui (${jumlah} ${satuan})`);
+        showToast(`${barang[index].nama} diperbarui (${jumlah} ${satuan}).`);
     } else {
         const newItem = {
             id: Date.now(),
@@ -1373,7 +1606,7 @@ simpan.onclick = () => {
         };
         barang.push(newItem);
         catatRiwayat("Barang Masuk", `${nama} (+${jumlah} ${satuan})`);
-        showToast(`✅ ${nama} berhasil disimpan!`);
+        showToast(`${nama} berhasil disimpan.`);
     }
 
     simpanData();
@@ -1393,7 +1626,7 @@ function hapusBarangById(id) {
     simpanData();
     tampilkanBarang();
     renderDashboard();
-    showToast(`🗑️ ${target.nama} dihapus`);
+    showToast(`${target.nama} dihapus.`);
 }
 
 function tampilkanBarang() {
@@ -1402,29 +1635,29 @@ function tampilkanBarang() {
     total.textContent = `${totalBarang.toLocaleString("id-ID")} unit`;
 
     if (barang.length === 0) {
-        daftar.innerHTML = '<div class="empty-state">Belum ada barang tersimpan.</div>';
+        daftar.innerHTML = '<div class="empty-box">Belum ada barang tersimpan.</div>';
         return;
     }
 
     barang.forEach(item => {
         const div = document.createElement("div");
-        div.className = "saved-item" + (barangDipilih === item.id ? " selected" : "");
+        div.className = "saved-row" + (barangDipilih === item.id ? " selected" : "");
 
         const info = document.createElement("div");
-        info.className = "saved-info";
+        info.className = "mini-info";
 
         const nama = document.createElement("strong");
         nama.textContent = item.nama;
 
         const detail = document.createElement("small");
-        detail.textContent = `${item.jumlah} ${item.satuan} · ${item.kategori} · Rak: ${item.rak}`;
+        detail.textContent = `${item.jumlah} ${item.satuan} · ${item.kategori} · Rak ${item.rak}`;
 
         info.appendChild(nama);
         info.appendChild(detail);
 
         const hapus = document.createElement("button");
         hapus.type = "button";
-        hapus.className = "btn btn-danger btn-sm";
+        hapus.className = "btn btn-danger-soft btn-sm";
         hapus.textContent = "Hapus";
         hapus.onclick = (e) => {
             e.stopPropagation();
@@ -1491,11 +1724,12 @@ function renderDashboard() {
 
     if (barang.length > 0) {
         const latest = Math.max(...barang.map(b => b.updatedAt));
+        const syncNote = linkedFileHandle ? `Sinkron ke ${linkedFileHandle.name}` : "Tersimpan di browser (JSON)";
         document.getElementById("dashLastUpdated").textContent =
-            `Pembaruan terakhir: ${formatWaktu(latest)} · Disimpan otomatis (JSON)`;
+            `Pembaruan terakhir: ${formatWaktu(latest)} · ${syncNote}`;
     } else {
         document.getElementById("dashLastUpdated").textContent =
-            "Gudang masih kosong — klik '+ Hitung / Tambah Barang' atau 'Import JSON'";
+            "Gudang masih kosong — tambahkan barang atau muat file JSON";
     }
 
     renderCategoryChart(catEntries, totalStok);
@@ -1510,7 +1744,7 @@ function renderCategoryChart(entries, totalStok) {
     container.innerHTML = "";
 
     if (entries.length === 0) {
-        container.innerHTML = '<div class="empty-state">Belum ada data kategori untuk ditampilkan.</div>';
+        container.innerHTML = '<div class="empty-box">Belum ada data kategori untuk ditampilkan.</div>';
         return;
     }
 
@@ -1519,26 +1753,26 @@ function renderCategoryChart(entries, totalStok) {
         const row = document.createElement("div");
 
         const head = document.createElement("div");
-        head.className = "cat-row-head";
+        head.className = "cat-row-top";
 
         const nameEl = document.createElement("span");
-        nameEl.className = "cat-name";
+        nameEl.className = "cat-title";
         nameEl.textContent = kat;
 
         const metaEl = document.createElement("span");
-        metaEl.className = "cat-meta tabular-nums";
+        metaEl.className = "cat-stats tabular";
         metaEl.textContent = `${stats.qty.toLocaleString("id-ID")} unit (${stats.sku} jenis · ${pct}%)`;
 
         head.appendChild(nameEl);
         head.appendChild(metaEl);
 
         const track = document.createElement("div");
-        track.className = "progress-track";
+        track.className = "bar-track";
 
         const fill = document.createElement("div");
-        fill.className = "progress-fill";
+        fill.className = "bar-fill";
         fill.style.width = `${Math.max(pct, stats.qty > 0 ? 4 : 0)}%`;
-        fill.style.background = KATEGORI_COLORS[kat] || "#3b82f6";
+        fill.style.background = KATEGORI_COLORS[kat] || "#2563eb";
 
         track.appendChild(fill);
         row.appendChild(head);
@@ -1557,7 +1791,7 @@ function renderCategoryDonut(entries, totalSku) {
     document.getElementById("donutTotal").textContent = totalSku;
 
     if (totalSku === 0) {
-        legendEl.innerHTML = '<div class="empty-state" style="padding:12px;">Belum ada barang.</div>';
+        legendEl.innerHTML = '<div class="empty-box" style="padding:12px;">Belum ada barang.</div>';
         return;
     }
 
@@ -1565,7 +1799,7 @@ function renderCategoryDonut(entries, totalSku) {
     const sortedBySku = [...entries].sort((a, b) => b[1].sku - a[1].sku);
 
     sortedBySku.forEach(([kat, stats]) => {
-        const color = KATEGORI_COLORS[kat] || "#3b82f6";
+        const color = KATEGORI_COLORS[kat] || "#2563eb";
         const len = (stats.sku / totalSku) * circumference;
 
         const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
@@ -1583,20 +1817,20 @@ function renderCategoryDonut(entries, totalSku) {
         offset += len;
 
         const item = document.createElement("div");
-        item.className = "legend-item";
+        item.className = "legend-row";
 
         const label = document.createElement("span");
-        label.className = "legend-label";
+        label.className = "legend-left";
 
         const dot = document.createElement("span");
-        dot.className = "kpi-dot";
+        dot.className = "dot";
         dot.style.background = color;
 
         const nameSpan = document.createElement("span");
         nameSpan.textContent = kat;
 
         const val = document.createElement("strong");
-        val.className = "tabular-nums";
+        val.className = "tabular";
         val.textContent = String(stats.sku);
 
         label.appendChild(dot);
@@ -1616,16 +1850,16 @@ function renderTopStockList() {
         .slice(0, 5);
 
     if (topItems.length === 0) {
-        el.innerHTML = '<div class="empty-state">Belum ada data barang di gudang.</div>';
+        el.innerHTML = '<div class="empty-box">Belum ada data barang di gudang.</div>';
         return;
     }
 
     topItems.forEach(item => {
         const row = document.createElement("div");
-        row.className = "mini-item";
+        row.className = "mini-row";
 
         const left = document.createElement("div");
-        left.className = "mini-item-left";
+        left.className = "mini-info";
 
         const title = document.createElement("strong");
         title.textContent = item.nama;
@@ -1643,12 +1877,12 @@ function renderTopStockList() {
         right.style.flexShrink = "0";
 
         const pill = document.createElement("span");
-        pill.className = "pill pill-green tabular-nums";
+        pill.className = "badge badge-success tabular";
         pill.textContent = `${item.jumlah} ${item.satuan}`;
 
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = "btn btn-secondary btn-sm";
+        btn.className = "btn btn-ghost btn-sm";
         btn.textContent = "Hitung";
         btn.onclick = () => {
             pilihBarang(item.id);
@@ -1668,16 +1902,16 @@ function renderActivityList() {
     el.innerHTML = "";
 
     if (riwayat.length === 0) {
-        el.innerHTML = '<div class="empty-state">Belum ada aktivitas gudang tercatat.</div>';
+        el.innerHTML = '<div class="empty-box">Belum ada aktivitas gudang tercatat.</div>';
         return;
     }
 
     riwayat.slice(0, 5).forEach(log => {
         const row = document.createElement("div");
-        row.className = "mini-item";
+        row.className = "mini-row";
 
         const left = document.createElement("div");
-        left.className = "mini-item-left";
+        left.className = "mini-info";
 
         const title = document.createElement("strong");
         title.textContent = log.detail;
@@ -1721,19 +1955,19 @@ function renderInventoryTable() {
 
     if (filtered.length === 0) {
         const emptyText = barang.length === 0
-            ? "Belum ada data barang di gudang. Klik '+ Hitung / Tambah Barang' atau 'Import JSON'."
+            ? "Belum ada data barang di gudang. Klik 'Tambah Barang' atau 'Import JSON'."
             : "Tidak ada barang yang cocok dengan filter pencarian.";
 
         const tr = document.createElement("tr");
         const td = document.createElement("td");
         td.colSpan = 6;
-        td.className = "empty-state";
+        td.className = "empty-box";
         td.textContent = emptyText;
         tr.appendChild(td);
         tbody.appendChild(tr);
 
         const mEmpty = document.createElement("div");
-        mEmpty.className = "empty-state";
+        mEmpty.className = "empty-box";
         mEmpty.textContent = emptyText;
         mobileCards.appendChild(mEmpty);
         return;
@@ -1750,31 +1984,32 @@ function renderInventoryTable() {
 
         const tdKat = document.createElement("td");
         const katPill = document.createElement("span");
-        katPill.className = "pill pill-blue";
+        katPill.className = "badge badge-primary";
         katPill.textContent = item.kategori;
         tdKat.appendChild(katPill);
 
         const tdRak = document.createElement("td");
+        tdRak.style.color = "var(--text-secondary)";
         tdRak.textContent = item.rak;
 
         const tdStok = document.createElement("td");
         const ctrl = document.createElement("div");
-        ctrl.className = "stock-controls";
+        ctrl.className = "stepper";
 
         const btnMin = document.createElement("button");
         btnMin.type = "button";
-        btnMin.className = "qty-btn";
+        btnMin.className = "step-btn";
         btnMin.title = "Kurangi 1";
         btnMin.textContent = "-";
         btnMin.onclick = () => adjustQuickStock(item.id, -1);
 
         const valSpan = document.createElement("span");
-        valSpan.className = "stock-val tabular-nums";
+        valSpan.className = "step-val tabular";
         valSpan.textContent = `${item.jumlah} ${item.satuan}`;
 
         const btnPlus = document.createElement("button");
         btnPlus.type = "button";
-        btnPlus.className = "qty-btn";
+        btnPlus.className = "step-btn";
         btnPlus.title = "Tambah 1";
         btnPlus.textContent = "+";
         btnPlus.onclick = () => adjustQuickStock(item.id, 1);
@@ -1786,17 +2021,17 @@ function renderInventoryTable() {
 
         const tdTime = document.createElement("td");
         tdTime.style.color = "var(--text-muted)";
-        tdTime.className = "tabular-nums";
+        tdTime.className = "tabular";
         tdTime.textContent = formatWaktu(item.updatedAt);
 
         const tdAct = document.createElement("td");
         tdAct.style.textAlign = "right";
         const actWrap = document.createElement("div");
-        actWrap.className = "row-actions";
+        actWrap.className = "row-acts";
 
         const btnEdit = document.createElement("button");
         btnEdit.type = "button";
-        btnEdit.className = "btn btn-secondary btn-sm";
+        btnEdit.className = "btn btn-ghost btn-sm";
         btnEdit.textContent = "Hitung";
         btnEdit.onclick = () => {
             pilihBarang(item.id);
@@ -1805,7 +2040,7 @@ function renderInventoryTable() {
 
         const btnDel = document.createElement("button");
         btnDel.type = "button";
-        btnDel.className = "btn btn-danger btn-sm";
+        btnDel.className = "btn btn-danger-soft btn-sm";
         btnDel.textContent = "Hapus";
         btnDel.onclick = () => hapusBarangById(item.id);
 
@@ -1826,7 +2061,7 @@ function renderInventoryTable() {
         mCard.className = "m-card";
 
         const mTop = document.createElement("div");
-        mTop.className = "m-card-top";
+        mTop.className = "m-top";
 
         const mInfo = document.createElement("div");
         mInfo.style.minWidth = "0";
@@ -1834,41 +2069,42 @@ function renderInventoryTable() {
         mTitle.style.display = "block";
         mTitle.textContent = item.nama;
         const mMeta = document.createElement("div");
-        mMeta.className = "m-card-meta";
+        mMeta.style.fontSize = "12px";
+        mMeta.style.color = "var(--text-muted)";
         mMeta.textContent = `${item.kategori} · Rak ${item.rak}`;
         mInfo.appendChild(mTitle);
         mInfo.appendChild(mMeta);
 
         const mQty = document.createElement("span");
-        mQty.className = "pill pill-muted tabular-nums";
+        mQty.className = "badge badge-neutral tabular";
         mQty.textContent = `${item.jumlah} ${item.satuan}`;
 
         mTop.appendChild(mInfo);
         mTop.appendChild(mQty);
 
         const mFoot = document.createElement("div");
-        mFoot.className = "m-card-foot";
+        mFoot.className = "m-foot";
 
         const mAdj = document.createElement("div");
-        mAdj.className = "row-actions";
+        mAdj.className = "row-acts";
         const mMin = document.createElement("button");
         mMin.type = "button";
-        mMin.className = "btn btn-secondary btn-sm";
+        mMin.className = "btn btn-ghost btn-sm";
         mMin.textContent = "-1";
         mMin.onclick = () => adjustQuickStock(item.id, -1);
         const mPlus = document.createElement("button");
         mPlus.type = "button";
-        mPlus.className = "btn btn-secondary btn-sm";
+        mPlus.className = "btn btn-ghost btn-sm";
         mPlus.textContent = "+1";
         mPlus.onclick = () => adjustQuickStock(item.id, 1);
         mAdj.appendChild(mMin);
         mAdj.appendChild(mPlus);
 
         const mBtns = document.createElement("div");
-        mBtns.className = "row-actions";
+        mBtns.className = "row-acts";
         const mEdit = document.createElement("button");
         mEdit.type = "button";
-        mEdit.className = "btn btn-secondary btn-sm";
+        mEdit.className = "btn btn-ghost btn-sm";
         mEdit.textContent = "Hitung";
         mEdit.onclick = () => {
             pilihBarang(item.id);
@@ -1876,7 +2112,7 @@ function renderInventoryTable() {
         };
         const mDel = document.createElement("button");
         mDel.type = "button";
-        mDel.className = "btn btn-danger btn-sm";
+        mDel.className = "btn btn-danger-soft btn-sm";
         mDel.textContent = "Hapus";
         mDel.onclick = () => hapusBarangById(item.id);
         mBtns.appendChild(mEdit);
@@ -1895,7 +2131,7 @@ function renderInventoryTable() {
     el.addEventListener("change", renderInventoryTable);
 });
 
-// ==================== EXPORT / IMPORT JSON & CSV ====================
+// ==================== JSON FILE LINK, EXPORT & IMPORT ====================
 function downloadFile(content, filename, mimeType) {
     const blob = new Blob([content], { type: mimeType });
     const url = URL.createObjectURL(blob);
@@ -1908,18 +2144,45 @@ function downloadFile(content, filename, mimeType) {
     URL.revokeObjectURL(url);
 }
 
+document.getElementById("btnLinkJson").onclick = async () => {
+    if (typeof window.showOpenFilePicker !== "function") {
+        showToast("Browser ini belum mendukung auto-sync file JSON; gunakan Export/Import JSON.");
+        return;
+    }
+    try {
+        const [handle] = await window.showOpenFilePicker({
+            types: [{ description: "File JSON Gudang", accept: { "application/json": [".json"] } }],
+            multiple: false
+        });
+        const file = await handle.getFile();
+        const text = await file.text();
+        linkedFileHandle = handle;
+        document.getElementById("jsonStatusLabel").textContent = `${handle.name} · Auto-Sync`;
+
+        if (text.trim()) {
+            const parsed = JSON.parse(text);
+            const fileItems = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.barang) ? parsed.barang : []);
+            const fileLogs = parsed && Array.isArray(parsed.riwayat) ? parsed.riwayat : [];
+            if (fileItems.length > 0 && (barang.length === 0 || confirm(`Muat ${fileItems.length} barang dari "${handle.name}"? (Cancel untuk tetap simpan data browser ke file tersebut)`))) {
+                barang = fileItems.map((it, idx) => normalizeItem(it, idx));
+                riwayat = fileLogs.slice(0, 25);
+            }
+        }
+        simpanData();
+        renderDashboard();
+        tampilkanBarang();
+        showToast(`Terhubung ke ${handle.name}. Perubahan akan tersimpan otomatis.`);
+    } catch (err) {
+        if (err && err.name !== "AbortError") {
+            showToast("Gagal menghubungkan file JSON.");
+        }
+    }
+};
+
 document.getElementById("btnExportJson").onclick = () => {
-    const payload = {
-        app: "gudang-toserba",
-        version: 1,
-        exportedAt: new Date().toISOString(),
-        barang: barang,
-        riwayat: riwayat
-    };
-    const json = JSON.stringify(payload, null, 2);
     const dateStr = new Date().toISOString().slice(0, 10);
-    downloadFile(json, `backup-gudang-toserba-${dateStr}.json`, "application/json;charset=utf-8;");
-    showToast("📤 Backup JSON berhasil diunduh!");
+    downloadFile(buildJsonPayload(), `data-barang-${dateStr}.json`, "application/json;charset=utf-8;");
+    showToast("File JSON berhasil diunduh.");
 };
 
 function applyImportedJson(rawText) {
@@ -1927,7 +2190,7 @@ function applyImportedJson(rawText) {
     try {
         parsed = JSON.parse(rawText);
     } catch {
-        showToast("❌ File JSON tidak valid!");
+        showToast("File JSON tidak valid.");
         return false;
     }
 
@@ -1940,7 +2203,7 @@ function applyImportedJson(rawText) {
         rawItems = parsed.barang;
         if (Array.isArray(parsed.riwayat)) rawLogs = parsed.riwayat;
     } else {
-        showToast("❌ Format JSON tidak dikenali!");
+        showToast("Format JSON tidak dikenali.");
         return false;
     }
 
@@ -1967,7 +2230,7 @@ function applyImportedJson(rawText) {
     modeBaru();
     renderDashboard();
     tampilkanBarang();
-    showToast(`📂 ${importedItems.length} barang berhasil diimpor dari JSON!`);
+    showToast(`${importedItems.length} barang berhasil dimuat dari JSON.`);
     return true;
 }
 
@@ -1981,13 +2244,13 @@ importJsonFile.onchange = (e) => {
     if (!file) return;
     const reader = new FileReader();
     reader.onload = () => applyImportedJson(String(reader.result || ""));
-    reader.onerror = () => showToast("❌ Gagal membaca file JSON.");
+    reader.onerror = () => showToast("Gagal membaca file JSON.");
     reader.readAsText(file, "utf-8");
 };
 
 document.getElementById("btnExportCsv").onclick = () => {
     if (barang.length === 0) {
-        showToast("⚠️ Tidak ada data barang untuk diekspor.");
+        showToast("Tidak ada data barang untuk diekspor.");
         return;
     }
 
@@ -2005,7 +2268,7 @@ document.getElementById("btnExportCsv").onclick = () => {
     const csv = "\uFEFF" + [headers.map(esc).join(","), ...rows].join("\r\n");
     const dateStr = new Date().toISOString().slice(0, 10);
     downloadFile(csv, `stok-gudang-toserba-${dateStr}.csv`, "text/csv;charset=utf-8;");
-    showToast("📥 File CSV stok gudang berhasil diunduh!");
+    showToast("File CSV berhasil diunduh.");
 };
 
 // Clear Activity & All
@@ -2016,9 +2279,9 @@ document.getElementById("btnClearActivity").onclick = () => {
     }
     if (!confirm("Hapus semua riwayat aktivitas gudang?")) return;
     riwayat = [];
-    localStorage.removeItem(LOG_KEY);
+    simpanData();
     renderActivityList();
-    showToast("Riwayat aktivitas dibersihkan");
+    showToast("Riwayat aktivitas dibersihkan.");
 };
 
 document.getElementById("btnClearAll").onclick = () => {
@@ -2030,12 +2293,11 @@ document.getElementById("btnClearAll").onclick = () => {
 
     barang = [];
     riwayat = [];
-    localStorage.removeItem(STORAGE_KEY);
-    localStorage.removeItem(LOG_KEY);
+    simpanData();
     modeBaru();
     renderDashboard();
     tampilkanBarang();
-    showToast("🗑️ Semua data barang dan aktivitas telah dihapus");
+    showToast("Semua data barang dan aktivitas telah dihapus.");
 };
 
 // Init
