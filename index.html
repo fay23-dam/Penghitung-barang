@@ -24,6 +24,7 @@
     --blue: #3b82f6;
     --blue-soft: rgba(59, 130, 246, 0.15);
     --purple: #a855f7;
+    --purple-soft: rgba(168, 85, 247, 0.15);
     --radius: 14px;
 }
 
@@ -332,7 +333,7 @@ input[readonly] {
     transition: width 0.3s ease;
 }
 
-/* Donut Chart + Alerts */
+/* Donut Chart */
 .health-layout {
     display: flex;
     align-items: center;
@@ -372,13 +373,14 @@ input[readonly] {
     min-width: 160px;
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 8px;
 }
 
 .legend-item {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 8px;
     font-size: 13px;
 }
 
@@ -386,6 +388,7 @@ input[readonly] {
     display: flex;
     align-items: center;
     gap: 8px;
+    min-width: 0;
 }
 
 .dot {
@@ -393,6 +396,7 @@ input[readonly] {
     height: 10px;
     border-radius: 50%;
     display: inline-block;
+    flex-shrink: 0;
 }
 
 /* Quick Insights Row */
@@ -440,7 +444,7 @@ input[readonly] {
 /* Filter Toolbar */
 .toolbar {
     display: grid;
-    grid-template-columns: 1.6fr 1fr 1fr 1fr;
+    grid-template-columns: 1.8fr 1fr 1fr;
     gap: 10px;
     margin-bottom: 14px;
 }
@@ -455,7 +459,7 @@ input[readonly] {
 table {
     width: 100%;
     border-collapse: collapse;
-    min-width: 720px;
+    min-width: 680px;
     font-size: 13px;
 }
 
@@ -496,8 +500,6 @@ tr:hover td {
 }
 
 .pill-green { background: var(--green-soft); color: #4ade80; }
-.pill-amber { background: var(--amber-soft); color: #fbbf24; }
-.pill-red { background: var(--red-soft); color: #f87171; }
 .pill-blue { background: var(--blue-soft); color: #60a5fa; }
 
 .stock-controls {
@@ -507,7 +509,7 @@ tr:hover td {
 }
 
 .stock-val {
-    min-width: 58px;
+    min-width: 72px;
     text-align: center;
     font-weight: 700;
     font-size: 14px;
@@ -542,7 +544,7 @@ tr:hover td {
     font-size: 14px;
 }
 
-/* Counter View (Preserved + Enhanced) */
+/* Counter View */
 .counter-layout {
     display: grid;
     grid-template-columns: 440px 1fr;
@@ -567,6 +569,10 @@ tr:hover td {
     grid-template-columns: 1fr 1fr;
     gap: 10px;
     margin-top: 10px;
+}
+
+.form-span-2 {
+    grid-column: span 2;
 }
 
 .field-label {
@@ -752,7 +758,7 @@ tr:hover td {
         <div class="dash-header">
             <div>
                 <h2>📊 Dashboard Gudang Toserba</h2>
-                <p id="dashLastUpdated">Memantau ketersediaan stok barang gudang secara real-time</p>
+                <p id="dashLastUpdated">Memantau data barang gudang toserba secara real-time</p>
             </div>
             <div class="dash-actions">
                 <button class="btn btn-primary" id="btnTambahDariDash" type="button">➕ Hitung / Tambah Barang</button>
@@ -769,11 +775,11 @@ tr:hover td {
                     <span class="kpi-badge" style="background:var(--blue-soft);color:#60a5fa;">📦</span>
                 </div>
                 <div class="kpi-value" id="kpiSku">0</div>
-                <div class="kpi-sub" id="kpiSkuSub">0 kategori aktif</div>
+                <div class="kpi-sub" id="kpiSkuSub">Barang terdaftar di gudang</div>
             </div>
             <div class="kpi-card">
                 <div class="kpi-top">
-                    <span>Total Unit Stok</span>
+                    <span>Total Jumlah Stok</span>
                     <span class="kpi-badge" style="background:var(--green-soft);color:#4ade80;">🧮</span>
                 </div>
                 <div class="kpi-value" id="kpiTotalStok">0</div>
@@ -781,19 +787,19 @@ tr:hover td {
             </div>
             <div class="kpi-card">
                 <div class="kpi-top">
-                    <span>Stok Menipis</span>
-                    <span class="kpi-badge" style="background:var(--amber-soft);color:#fbbf24;">⚠️</span>
+                    <span>Kategori Aktif</span>
+                    <span class="kpi-badge" style="background:var(--amber-soft);color:#fbbf24;">🗂️</span>
                 </div>
-                <div class="kpi-value" id="kpiLow" style="color:#fbbf24;">0</div>
-                <div class="kpi-sub">Di bawah atau sama batas min</div>
+                <div class="kpi-value" id="kpiKategori">0</div>
+                <div class="kpi-sub" id="kpiTopKategori">Terbanyak: -</div>
             </div>
             <div class="kpi-card">
                 <div class="kpi-top">
-                    <span>Stok Habis</span>
-                    <span class="kpi-badge" style="background:var(--red-soft);color:#f87171;">🚨</span>
+                    <span>Lokasi Rak Terisi</span>
+                    <span class="kpi-badge" style="background:var(--purple-soft);color:#c084fc;">🏷️</span>
                 </div>
-                <div class="kpi-value" id="kpiEmpty" style="color:#f87171;">0</div>
-                <div class="kpi-sub">Perlu segera restock</div>
+                <div class="kpi-value" id="kpiRak">0</div>
+                <div class="kpi-sub">Titik penyimpanan aktif</div>
             </div>
         </div>
 
@@ -802,55 +808,40 @@ tr:hover td {
             <div class="card">
                 <h3 class="card-title">
                     <span>🗂️ Distribusi Stok per Kategori</span>
-                    <span class="muted" id="catSummaryNote">Berdasarkan total unit</span>
+                    <span class="muted">Berdasarkan jumlah stok</span>
                 </h3>
                 <div id="categoryChart" class="cat-bars"></div>
             </div>
 
             <div class="card">
                 <h3 class="card-title">
-                    <span>🩺 Kesehatan Stok Gudang</span>
-                    <span class="muted">Status SKU</span>
+                    <span>🍩 Proporsi Jenis Barang</span>
+                    <span class="muted">Per kategori</span>
                 </h3>
                 <div class="health-layout">
                     <div class="donut-wrap">
-                        <svg viewBox="0 0 120 120" width="136" height="136" aria-label="Grafik Status Stok">
+                        <svg id="categoryDonutSvg" viewBox="0 0 120 120" width="136" height="136" aria-label="Grafik Proporsi Kategori">
                             <circle cx="60" cy="60" r="46" fill="none" stroke="#0f172a" stroke-width="14"></circle>
-                            <circle id="arcSafe" cx="60" cy="60" r="46" fill="none" stroke="#22c55e" stroke-width="14" stroke-linecap="butt" transform="rotate(-90 60 60)" stroke-dasharray="0 289.03"></circle>
-                            <circle id="arcLow" cx="60" cy="60" r="46" fill="none" stroke="#f59e0b" stroke-width="14" stroke-linecap="butt" transform="rotate(-90 60 60)" stroke-dasharray="0 289.03"></circle>
-                            <circle id="arcEmpty" cx="60" cy="60" r="46" fill="none" stroke="#ef4444" stroke-width="14" stroke-linecap="butt" transform="rotate(-90 60 60)" stroke-dasharray="0 289.03"></circle>
+                            <g id="donutArcs"></g>
                         </svg>
                         <div class="donut-center">
                             <strong id="donutTotal">0</strong>
-                            <small>Total SKU</small>
+                            <small>Jenis Barang</small>
                         </div>
                     </div>
-                    <div class="health-legend">
-                        <div class="legend-item">
-                            <span class="legend-label"><span class="dot" style="background:#22c55e"></span>Stok Aman</span>
-                            <strong id="legSafe">0</strong>
-                        </div>
-                        <div class="legend-item">
-                            <span class="legend-label"><span class="dot" style="background:#f59e0b"></span>Stok Menipis</span>
-                            <strong id="legLow">0</strong>
-                        </div>
-                        <div class="legend-item">
-                            <span class="legend-label"><span class="dot" style="background:#ef4444"></span>Stok Habis (0)</span>
-                            <strong id="legEmpty">0</strong>
-                        </div>
-                    </div>
+                    <div id="donutLegend" class="health-legend"></div>
                 </div>
             </div>
         </div>
 
-        <!-- Alerts & Recent Activity -->
+        <!-- Top Stock & Recent Activity -->
         <div class="insights-grid">
             <div class="card">
                 <h3 class="card-title">
-                    <span>🔔 Barang Perlu Restock</span>
-                    <span class="muted">Stok &le; batas min</span>
+                    <span>🏆 Barang Stok Terbanyak</span>
+                    <span class="muted">Top 5 di gudang</span>
                 </h3>
-                <div id="restockList" class="mini-list"></div>
+                <div id="topStockList" class="mini-list"></div>
             </div>
 
             <div class="card">
@@ -870,15 +861,9 @@ tr:hover td {
             </h3>
 
             <div class="toolbar">
-                <input type="search" id="filterSearch" placeholder="🔍 Cari nama barang atau lokasi rak...">
+                <input type="search" id="filterSearch" placeholder="🔍 Cari nama barang, kategori, atau lokasi rak...">
                 <select id="filterKategori">
                     <option value="ALL">Semua Kategori</option>
-                </select>
-                <select id="filterStatus">
-                    <option value="ALL">Semua Status Stok</option>
-                    <option value="SAFE">Stok Aman</option>
-                    <option value="LOW">Stok Menipis</option>
-                    <option value="EMPTY">Stok Habis</option>
                 </select>
                 <select id="sortBy">
                     <option value="UPDATED_DESC">Terbaru Diperbarui</option>
@@ -896,7 +881,6 @@ tr:hover td {
                             <th>Kategori</th>
                             <th>Rak / Lokasi</th>
                             <th>Jumlah Stok</th>
-                            <th>Status</th>
                             <th>Update Terakhir</th>
                             <th>Aksi</th>
                         </tr>
@@ -928,6 +912,9 @@ tr:hover td {
                     <div>
                         <label class="field-label" for="satuanBarang">Satuan</label>
                         <select id="satuanBarang">
+                            <option value="pieces">pieces</option>
+                            <option value="sak">sak</option>
+                            <option value="karton">karton</option>
                             <option value="buah">buah</option>
                             <option value="pcs">pcs</option>
                             <option value="dus">dus</option>
@@ -937,13 +924,9 @@ tr:hover td {
                             <option value="botol">botol</option>
                         </select>
                     </div>
-                    <div>
+                    <div class="form-span-2">
                         <label class="field-label" for="lokasiRak">Lokasi Rak</label>
                         <input type="text" id="lokasiRak" placeholder="Contoh: Rak A1">
-                    </div>
-                    <div>
-                        <label class="field-label" for="stokMinBarang">Batas Stok Min</label>
-                        <input type="number" id="stokMinBarang" min="0" value="5">
                     </div>
                 </div>
 
@@ -1010,14 +993,12 @@ function safeParse(key, fallback) {
 
 function normalizeItem(item) {
     const numJumlah = Number(item.jumlah);
-    const numMin = Number(item.stokMin);
     return {
         id: item.id || Date.now(),
         nama: String(item.nama || "Tanpa Nama"),
         jumlah: Number.isFinite(numJumlah) ? Math.max(0, numJumlah) : 0,
         kategori: KATEGORI_LIST.includes(item.kategori) ? item.kategori : "Lainnya",
-        satuan: item.satuan ? String(item.satuan) : "buah",
-        stokMin: Number.isFinite(numMin) ? Math.max(0, numMin) : 5,
+        satuan: item.satuan ? String(item.satuan) : "pieces",
         rak: item.rak ? String(item.rak) : "-",
         updatedAt: item.updatedAt || item.id || Date.now()
     };
@@ -1042,14 +1023,12 @@ const namaInput = document.getElementById("namaBarang");
 const kategoriInput = document.getElementById("kategoriBarang");
 const satuanInput = document.getElementById("satuanBarang");
 const rakInput = document.getElementById("lokasiRak");
-const stokMinInput = document.getElementById("stokMinBarang");
 const simpan = document.getElementById("simpan");
 const statusEl = document.getElementById("status");
 const batal = document.getElementById("batal");
 
 const filterSearch = document.getElementById("filterSearch");
 const filterKategori = document.getElementById("filterKategori");
-const filterStatus = document.getElementById("filterStatus");
 const sortBy = document.getElementById("sortBy");
 
 // Populate category selects
@@ -1085,12 +1064,6 @@ function formatWaktu(ts) {
     } catch {
         return "-";
     }
-}
-
-function getStockStatus(item) {
-    if (item.jumlah <= 0) return { code: "EMPTY", label: "Habis", cls: "pill-red" };
-    if (item.jumlah <= item.stokMin) return { code: "LOW", label: "Menipis", cls: "pill-amber" };
-    return { code: "SAFE", label: "Aman", cls: "pill-green" };
 }
 
 function catatRiwayat(aksi, detail) {
@@ -1148,6 +1121,16 @@ document.getElementById("reset").onclick = () => {
     updateAngka();
 };
 
+function ensureSatuanOption(val) {
+    const exists = Array.from(satuanInput.options).some(o => o.value === val);
+    if (!exists && val) {
+        const opt = document.createElement("option");
+        opt.value = val;
+        opt.textContent = val;
+        satuanInput.appendChild(opt);
+    }
+}
+
 function pilihBarang(id) {
     const item = barang.find(b => b.id === id);
     if (!item) return;
@@ -1158,9 +1141,9 @@ function pilihBarang(id) {
     namaInput.value = item.nama;
     namaInput.readOnly = true;
     kategoriInput.value = item.kategori;
+    ensureSatuanOption(item.satuan);
     satuanInput.value = item.satuan;
     rakInput.value = item.rak === "-" ? "" : item.rak;
-    stokMinInput.value = item.stokMin;
 
     simpan.textContent = "💾 SIMPAN PERUBAHAN";
     statusEl.textContent = "Mengedit: " + item.nama;
@@ -1177,7 +1160,6 @@ function modeBaru() {
     namaInput.value = "";
     namaInput.readOnly = false;
     rakInput.value = "";
-    stokMinInput.value = "5";
 
     simpan.textContent = "💾 SIMPAN BARANG";
     statusEl.textContent = "Mode: Barang Baru";
@@ -1194,7 +1176,6 @@ simpan.onclick = () => {
     const kategori = kategoriInput.value;
     const satuan = satuanInput.value;
     const rak = rakInput.value.trim() || "-";
-    const stokMin = Math.max(0, Number(stokMinInput.value) || 0);
 
     if (!nama) {
         showToast("⚠️ Masukkan nama barang terlebih dahulu!");
@@ -1218,7 +1199,6 @@ simpan.onclick = () => {
             kategori: kategori,
             satuan: satuan,
             rak: rak,
-            stokMin: stokMin,
             updatedAt: Date.now()
         };
 
@@ -1232,7 +1212,6 @@ simpan.onclick = () => {
             kategori: kategori,
             satuan: satuan,
             rak: rak,
-            stokMin: stokMin,
             updatedAt: Date.now()
         };
         barang.push(newItem);
@@ -1322,29 +1301,35 @@ function adjustQuickStock(id, delta) {
     renderDashboard();
 }
 
+function groupByCategory() {
+    const grouped = {};
+    barang.forEach(item => {
+        if (!grouped[item.kategori]) {
+            grouped[item.kategori] = { sku: 0, qty: 0 };
+        }
+        grouped[item.kategori].sku += 1;
+        grouped[item.kategori].qty += item.jumlah;
+    });
+    return Object.entries(grouped).sort((a, b) => b[1].qty - a[1].qty);
+}
+
 function renderDashboard() {
     const totalSku = barang.length;
     const totalStok = barang.reduce((sum, b) => sum + b.jumlah, 0);
-    const activeCats = new Set(barang.map(b => b.kategori)).size;
-
-    let safeCount = 0;
-    let lowCount = 0;
-    let emptyCount = 0;
-
-    barang.forEach(item => {
-        const st = getStockStatus(item).code;
-        if (st === "SAFE") safeCount++;
-        else if (st === "LOW") lowCount++;
-        else emptyCount++;
-    });
+    const catEntries = groupByCategory();
+    const activeCats = catEntries.length;
+    const uniqueRacks = new Set(
+        barang.map(b => b.rak.trim()).filter(r => r && r !== "-")
+    ).size;
 
     document.getElementById("kpiSku").textContent = totalSku.toLocaleString("id-ID");
-    document.getElementById("kpiSkuSub").textContent = `${activeCats} kategori aktif`;
     document.getElementById("kpiTotalStok").textContent = totalStok.toLocaleString("id-ID");
     document.getElementById("kpiAvgStok").textContent =
         totalSku > 0 ? `Rata-rata ${Math.round(totalStok / totalSku)} unit/barang` : "Belum ada stok";
-    document.getElementById("kpiLow").textContent = lowCount.toLocaleString("id-ID");
-    document.getElementById("kpiEmpty").textContent = emptyCount.toLocaleString("id-ID");
+    document.getElementById("kpiKategori").textContent = activeCats.toLocaleString("id-ID");
+    document.getElementById("kpiTopKategori").textContent =
+        catEntries.length > 0 ? `Terbanyak: ${catEntries[0][0]}` : "Terbanyak: -";
+    document.getElementById("kpiRak").textContent = uniqueRacks.toLocaleString("id-ID");
 
     if (barang.length > 0) {
         const latest = Math.max(...barang.map(b => b.updatedAt));
@@ -1355,32 +1340,21 @@ function renderDashboard() {
             "Gudang masih kosong — tambahkan barang atau muat data contoh";
     }
 
-    renderCategoryChart(totalStok);
-    renderHealthDonut(totalSku, safeCount, lowCount, emptyCount);
-    renderRestockList();
+    renderCategoryChart(catEntries, totalStok);
+    renderCategoryDonut(catEntries, totalSku);
+    renderTopStockList();
     renderActivityList();
     renderInventoryTable();
 }
 
-function renderCategoryChart(totalStok) {
+function renderCategoryChart(entries, totalStok) {
     const container = document.getElementById("categoryChart");
     container.innerHTML = "";
 
-    if (barang.length === 0) {
+    if (entries.length === 0) {
         container.innerHTML = '<div class="empty-state">Belum ada data kategori untuk ditampilkan.</div>';
         return;
     }
-
-    const grouped = {};
-    barang.forEach(item => {
-        if (!grouped[item.kategori]) {
-            grouped[item.kategori] = { sku: 0, qty: 0 };
-        }
-        grouped[item.kategori].sku += 1;
-        grouped[item.kategori].qty += item.jumlah;
-    });
-
-    const entries = Object.entries(grouped).sort((a, b) => b[1].qty - a[1].qty);
 
     entries.forEach(([kat, stats]) => {
         const pct = totalStok > 0 ? Math.round((stats.qty / totalStok) * 100) : 0;
@@ -1395,7 +1369,7 @@ function renderCategoryChart(totalStok) {
 
         const metaEl = document.createElement("span");
         metaEl.className = "cat-meta";
-        metaEl.textContent = `${stats.qty.toLocaleString("id-ID")} unit (${stats.sku} SKU • ${pct}%)`;
+        metaEl.textContent = `${stats.qty.toLocaleString("id-ID")} unit (${stats.sku} jenis • ${pct}%)`;
 
         head.appendChild(nameEl);
         head.appendChild(metaEl);
@@ -1415,55 +1389,79 @@ function renderCategoryChart(totalStok) {
     });
 }
 
-function renderHealthDonut(totalSku, safeCount, lowCount, emptyCount) {
+function renderCategoryDonut(entries, totalSku) {
+    const arcsGroup = document.getElementById("donutArcs");
+    const legendEl = document.getElementById("donutLegend");
     const circumference = 2 * Math.PI * 46; // ~289.03
-    const arcSafe = document.getElementById("arcSafe");
-    const arcLow = document.getElementById("arcLow");
-    const arcEmpty = document.getElementById("arcEmpty");
 
+    arcsGroup.innerHTML = "";
+    legendEl.innerHTML = "";
     document.getElementById("donutTotal").textContent = totalSku;
-    document.getElementById("legSafe").textContent = `${safeCount} SKU`;
-    document.getElementById("legLow").textContent = `${lowCount} SKU`;
-    document.getElementById("legEmpty").textContent = `${emptyCount} SKU`;
 
     if (totalSku === 0) {
-        [arcSafe, arcLow, arcEmpty].forEach(arc => {
-            arc.setAttribute("stroke-dasharray", `0 ${circumference}`);
-            arc.setAttribute("stroke-dashoffset", "0");
-        });
+        legendEl.innerHTML = '<div class="empty-state" style="padding:12px;">Belum ada barang.</div>';
         return;
     }
 
-    const safeLen = (safeCount / totalSku) * circumference;
-    const lowLen = (lowCount / totalSku) * circumference;
-    const emptyLen = (emptyCount / totalSku) * circumference;
+    let offset = 0;
+    const sortedBySku = [...entries].sort((a, b) => b[1].sku - a[1].sku);
 
-    arcSafe.setAttribute("stroke-dasharray", `${safeLen} ${circumference}`);
-    arcSafe.setAttribute("stroke-dashoffset", "0");
+    sortedBySku.forEach(([kat, stats]) => {
+        const color = KATEGORI_COLORS[kat] || "#3b82f6";
+        const len = (stats.sku / totalSku) * circumference;
 
-    arcLow.setAttribute("stroke-dasharray", `${lowLen} ${circumference}`);
-    arcLow.setAttribute("stroke-dashoffset", `${-safeLen}`);
+        const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        circle.setAttribute("cx", "60");
+        circle.setAttribute("cy", "60");
+        circle.setAttribute("r", "46");
+        circle.setAttribute("fill", "none");
+        circle.setAttribute("stroke", color);
+        circle.setAttribute("stroke-width", "14");
+        circle.setAttribute("transform", "rotate(-90 60 60)");
+        circle.setAttribute("stroke-dasharray", `${len} ${circumference}`);
+        circle.setAttribute("stroke-dashoffset", String(-offset));
+        arcsGroup.appendChild(circle);
 
-    arcEmpty.setAttribute("stroke-dasharray", `${emptyLen} ${circumference}`);
-    arcEmpty.setAttribute("stroke-dashoffset", `${-(safeLen + lowLen)}`);
+        offset += len;
+
+        const item = document.createElement("div");
+        item.className = "legend-item";
+
+        const label = document.createElement("span");
+        label.className = "legend-label";
+
+        const dot = document.createElement("span");
+        dot.className = "dot";
+        dot.style.background = color;
+
+        const nameSpan = document.createElement("span");
+        nameSpan.textContent = kat;
+
+        const val = document.createElement("strong");
+        val.textContent = `${stats.sku}`;
+
+        label.appendChild(dot);
+        label.appendChild(nameSpan);
+        item.appendChild(label);
+        item.appendChild(val);
+        legendEl.appendChild(item);
+    });
 }
 
-function renderRestockList() {
-    const el = document.getElementById("restockList");
+function renderTopStockList() {
+    const el = document.getElementById("topStockList");
     el.innerHTML = "";
 
-    const needing = barang
-        .filter(b => b.jumlah <= b.stokMin)
-        .sort((a, b) => a.jumlah - b.jumlah)
+    const topItems = [...barang]
+        .sort((a, b) => b.jumlah - a.jumlah)
         .slice(0, 5);
 
-    if (needing.length === 0) {
-        el.innerHTML = '<div class="empty-state">Semua stok barang dalam kondisi aman 👍</div>';
+    if (topItems.length === 0) {
+        el.innerHTML = '<div class="empty-state">Belum ada data barang di gudang.</div>';
         return;
     }
 
-    needing.forEach(item => {
-        const st = getStockStatus(item);
+    topItems.forEach(item => {
         const row = document.createElement("div");
         row.className = "mini-item";
 
@@ -1474,7 +1472,7 @@ function renderRestockList() {
         title.textContent = item.nama;
 
         const sub = document.createElement("small");
-        sub.textContent = `${item.kategori} • Rak ${item.rak} • Min ${item.stokMin}`;
+        sub.textContent = `${item.kategori} • Rak ${item.rak}`;
 
         left.appendChild(title);
         left.appendChild(sub);
@@ -1485,13 +1483,13 @@ function renderRestockList() {
         right.style.gap = "8px";
 
         const pill = document.createElement("span");
-        pill.className = `pill ${st.cls}`;
+        pill.className = "pill pill-green";
         pill.textContent = `${item.jumlah} ${item.satuan}`;
 
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = "btn btn-primary btn-sm";
-        btn.textContent = "Restock";
+        btn.className = "btn btn-secondary btn-sm";
+        btn.textContent = "Hitung";
         btn.onclick = () => {
             pilihBarang(item.id);
             switchView("counter");
@@ -1540,7 +1538,6 @@ function renderInventoryTable() {
 
     const q = filterSearch.value.trim().toLowerCase();
     const kat = filterKategori.value;
-    const stFilter = filterStatus.value;
     const sort = sortBy.value;
 
     let filtered = barang.filter(item => {
@@ -1549,9 +1546,7 @@ function renderInventoryTable() {
             item.rak.toLowerCase().includes(q) ||
             item.kategori.toLowerCase().includes(q);
         const matchKat = kat === "ALL" || item.kategori === kat;
-        const stCode = getStockStatus(item).code;
-        const matchSt = stFilter === "ALL" || stCode === stFilter;
-        return matchQ && matchKat && matchSt;
+        return matchQ && matchKat;
     });
 
     filtered.sort((a, b) => {
@@ -1567,7 +1562,7 @@ function renderInventoryTable() {
     if (filtered.length === 0) {
         const tr = document.createElement("tr");
         const td = document.createElement("td");
-        td.colSpan = 7;
+        td.colSpan = 6;
         td.className = "empty-state";
         td.textContent = barang.length === 0
             ? "Belum ada data barang di gudang. Klik 'Hitung / Tambah Barang' atau 'Isi Data Contoh'."
@@ -1578,7 +1573,6 @@ function renderInventoryTable() {
     }
 
     filtered.forEach(item => {
-        const st = getStockStatus(item);
         const tr = document.createElement("tr");
 
         // Nama
@@ -1626,13 +1620,6 @@ function renderInventoryTable() {
         ctrl.appendChild(btnPlus);
         tdStok.appendChild(ctrl);
 
-        // Status
-        const tdStatus = document.createElement("td");
-        const stPill = document.createElement("span");
-        stPill.className = `pill ${st.cls}`;
-        stPill.textContent = st.label;
-        tdStatus.appendChild(stPill);
-
         // Updated
         const tdTime = document.createElement("td");
         tdTime.style.color = "#94a3b8";
@@ -1666,7 +1653,6 @@ function renderInventoryTable() {
         tr.appendChild(tdKat);
         tr.appendChild(tdRak);
         tr.appendChild(tdStok);
-        tr.appendChild(tdStatus);
         tr.appendChild(tdTime);
         tr.appendChild(tdAct);
         tbody.appendChild(tr);
@@ -1674,7 +1660,7 @@ function renderInventoryTable() {
 }
 
 // Filters listeners
-[filterSearch, filterKategori, filterStatus, sortBy].forEach(el => {
+[filterSearch, filterKategori, sortBy].forEach(el => {
     el.addEventListener("input", renderInventoryTable);
     el.addEventListener("change", renderInventoryTable);
 });
@@ -1687,15 +1673,13 @@ document.getElementById("btnExportCsv").onclick = () => {
     }
 
     const esc = (v) => `"${String(v).replace(/"/g, '""')}"`;
-    const headers = ["Nama Barang", "Kategori", "Lokasi Rak", "Jumlah", "Satuan", "Stok Minimum", "Status", "Update Terakhir"];
+    const headers = ["Nama Barang", "Kategori", "Lokasi Rak", "Jumlah", "Satuan", "Update Terakhir"];
     const rows = barang.map(item => [
         esc(item.nama),
         esc(item.kategori),
         esc(item.rak),
         item.jumlah,
         esc(item.satuan),
-        item.stokMin,
-        esc(getStockStatus(item).label),
         esc(formatWaktu(item.updatedAt))
     ].join(","));
 
@@ -1720,15 +1704,15 @@ document.getElementById("btnSampleData").onclick = () => {
 
     const now = Date.now();
     const samples = [
-        { id: now + 1, nama: "Beras Ramos 5kg", jumlah: 24, kategori: "Sembako", satuan: "pak", stokMin: 8, rak: "Rak A1", updatedAt: now - 3600000 },
-        { id: now + 2, nama: "Minyak Goreng Bimoli 2L", jumlah: 4, kategori: "Sembako", satuan: "botol", stokMin: 6, rak: "Rak A2", updatedAt: now - 1800000 },
-        { id: now + 3, nama: "Gula Pasir Gulaku 1kg", jumlah: 18, kategori: "Sembako", satuan: "pak", stokMin: 5, rak: "Rak A3", updatedAt: now - 7200000 },
-        { id: now + 4, nama: "Indomie Goreng (Dus)", jumlah: 15, kategori: "Makanan & Minuman", satuan: "dus", stokMin: 5, rak: "Rak B1", updatedAt: now - 900000 },
-        { id: now + 5, nama: "Air Mineral 600ml (Dus)", jumlah: 0, kategori: "Makanan & Minuman", satuan: "dus", stokMin: 4, rak: "Rak B4", updatedAt: now - 500000 },
-        { id: now + 6, nama: "Deterjen Rinso 770g", jumlah: 12, kategori: "Kebutuhan Rumah Tangga", satuan: "pak", stokMin: 5, rak: "Rak C1", updatedAt: now - 5400000 },
-        { id: now + 7, nama: "Sabun Cuci Piring Sunlight", jumlah: 3, kategori: "Kebutuhan Rumah Tangga", satuan: "botol", stokMin: 5, rak: "Rak C2", updatedAt: now - 2400000 },
-        { id: now + 8, nama: "Sabun Mandi Lifebuoy", jumlah: 30, kategori: "Perawatan Diri", satuan: "pcs", stokMin: 10, rak: "Rak D1", updatedAt: now - 4200000 },
-        { id: now + 9, nama: "Buku Tulis Sidu 38 Lbr", jumlah: 14, kategori: "Alat Tulis & Lainnya", satuan: "pak", stokMin: 4, rak: "Rak E1", updatedAt: now - 6100000 }
+        { id: now + 1, nama: "Beras Ramos 25kg", jumlah: 24, kategori: "Sembako", satuan: "sak", rak: "Rak A1", updatedAt: now - 3600000 },
+        { id: now + 2, nama: "Minyak Goreng Bimoli 2L", jumlah: 14, kategori: "Sembako", satuan: "karton", rak: "Rak A2", updatedAt: now - 1800000 },
+        { id: now + 3, nama: "Gula Pasir Gulaku 1kg", jumlah: 18, kategori: "Sembako", satuan: "pak", rak: "Rak A3", updatedAt: now - 7200000 },
+        { id: now + 4, nama: "Indomie Goreng", jumlah: 15, kategori: "Makanan & Minuman", satuan: "karton", rak: "Rak B1", updatedAt: now - 900000 },
+        { id: now + 5, nama: "Air Mineral 600ml", jumlah: 10, kategori: "Makanan & Minuman", satuan: "karton", rak: "Rak B4", updatedAt: now - 500000 },
+        { id: now + 6, nama: "Deterjen Rinso 770g", jumlah: 12, kategori: "Kebutuhan Rumah Tangga", satuan: "pak", rak: "Rak C1", updatedAt: now - 5400000 },
+        { id: now + 7, nama: "Sabun Cuci Piring Sunlight", jumlah: 20, kategori: "Kebutuhan Rumah Tangga", satuan: "pieces", rak: "Rak C2", updatedAt: now - 2400000 },
+        { id: now + 8, nama: "Sabun Mandi Lifebuoy", jumlah: 30, kategori: "Perawatan Diri", satuan: "pieces", rak: "Rak D1", updatedAt: now - 4200000 },
+        { id: now + 9, nama: "Buku Tulis Sidu 38 Lbr", jumlah: 14, kategori: "Alat Tulis & Lainnya", satuan: "pak", rak: "Rak E1", updatedAt: now - 6100000 }
     ];
 
     barang = [...barang, ...samples];
